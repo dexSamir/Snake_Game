@@ -10,10 +10,19 @@
       "backgroundColor": "#0f172a"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.snakegame",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.example.snakegame"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8798dc52-f9fe-421a-b02e-bfeef7ef333b"
+      }
     }
   }
 }

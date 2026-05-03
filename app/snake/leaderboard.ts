@@ -49,7 +49,5 @@ export async function saveRun(entry: LeaderboardEntry): Promise<void> {
       .slice(0, 10);
 
     await AsyncStorage.setItem(LEADERBOARD_KEY, JSON.stringify(nextEntries));
-  } catch {
-    // Saving the leaderboard should never crash the game.
-  }
+  } catch {}
 }

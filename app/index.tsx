@@ -55,9 +55,7 @@ const GAME_OVER_SCALE_DURATION_MS = 300;
 function fireHaptic(task: () => Promise<unknown>) {
   try {
     void task().catch(() => {});
-  } catch {
-    // Haptics fail silently on simulators and unsupported devices.
-  }
+  } catch {}
 }
 
 function getMultiplierForCombo(combo: number): number {
@@ -304,9 +302,7 @@ export default function SnakeGameScreen() {
 
     try {
       await AsyncStorage.setItem(HIGH_SCORE_KEY, String(nextHighScore));
-    } catch {
-      // The game should continue working even if high-score persistence fails.
-    }
+    } catch {}
   };
 
   const endGame = (finalScore: number, elapsedTime: number) => {
