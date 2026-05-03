@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Snake Game",
+    "slug": "snake-game",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.example.snakegame"
+    }
+  }
+}
