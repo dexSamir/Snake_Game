@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useEffect, useState } from "react";
 import {
   FlatList,
@@ -13,6 +12,7 @@ import {
   LeaderboardEntry,
   loadLeaderboard,
 } from "../leaderboard";
+import { removeStoredItem } from "../storage";
 import { styles } from "../styles";
 
 type LeaderboardModalProps = {
@@ -72,12 +72,8 @@ export function LeaderboardModal({
   }, [visible]);
 
   const handleClear = async () => {
-    try {
-      await AsyncStorage.removeItem(LEADERBOARD_KEY);
-      setEntries([]);
-    } catch {
-      setEntries([]);
-    }
+    await removeStoredItem(LEADERBOARD_KEY);
+    setEntries([]);
   };
 
   return (

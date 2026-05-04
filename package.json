@@ -8,7 +8,11 @@
   },
   "scripts": {
     "start": "expo start",
+    "start:lan": "expo start --lan",
+    "start:tunnel": "expo start --tunnel",
     "android": "expo start --android",
+    "android:lan": "expo start --android --lan",
+    "android:tunnel": "expo start --android --tunnel",
     "ios": "expo start --ios"
   },
   "dependencies": {

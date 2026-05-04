@@ -1,4 +1,4 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getStoredItem, setStoredItem } from "./storage";
 
 export type LeaderboardEntry = {
   score: number;
@@ -11,7 +11,7 @@ export const LEADERBOARD_KEY = "@snake-game/leaderboard-v1";
 
 export async function loadLeaderboard(): Promise<LeaderboardEntry[]> {
   try {
-    const rawValue = await AsyncStorage.getItem(LEADERBOARD_KEY);
+    const rawValue = await getStoredItem(LEADERBOARD_KEY);
 
     if (!rawValue) {
       return [];
@@ -48,6 +48,6 @@ export async function saveRun(entry: LeaderboardEntry): Promise<void> {
       .sort((first, second) => second.score - first.score)
       .slice(0, 10);
 
-    await AsyncStorage.setItem(LEADERBOARD_KEY, JSON.stringify(nextEntries));
+    await setStoredItem(LEADERBOARD_KEY, JSON.stringify(nextEntries));
   } catch {}
 }

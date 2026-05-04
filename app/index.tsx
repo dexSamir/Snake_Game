@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -11,6 +10,7 @@ import {
 import { saveRun } from "./snake/leaderboard";
 import { SnakeBoard } from "./snake/components/SnakeBoard";
 import { StartScreen } from "./snake/components/StartScreen";
+import { getStoredItem, setStoredItem } from "./snake/storage";
 import {
   buildVisualNodes,
   COMBO_TIMEOUT_SECONDS,
@@ -275,7 +275,7 @@ export default function SnakeGameScreen() {
   useEffect(() => {
     const loadHighScore = async () => {
       try {
-        const storedScore = await AsyncStorage.getItem(HIGH_SCORE_KEY);
+        const storedScore = await getStoredItem(HIGH_SCORE_KEY);
         const parsedScore = storedScore ? Number.parseInt(storedScore, 10) : 0;
         const safeScore = Number.isNaN(parsedScore) ? 0 : parsedScore;
 
@@ -300,9 +300,7 @@ export default function SnakeGameScreen() {
     setHighScore(nextHighScore);
     highScoreRef.current = nextHighScore;
 
-    try {
-      await AsyncStorage.setItem(HIGH_SCORE_KEY, String(nextHighScore));
-    } catch {}
+    await setStoredItem(HIGH_SCORE_KEY, String(nextHighScore));
   };
 
   const endGame = (finalScore: number, elapsedTime: number) => {
